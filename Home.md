@@ -6,19 +6,40 @@
 
 ### 2. 서버 실행 시 json 파일을 읽어 각 객체 정보를 가져오고, ChatGPT API를 이용하여 실제 스포츠 중계와 비슷한 해설 문장 생성 후 DB에 저장한다.
 
-![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/78142e34-a023-44c4-ac66-b0d53b5c7479)
+```
+messages.add(new ChatMessage(SYSTEM.value(), "You are a basketball commentator" + "You're passionate nba commentator. " +`
+                `"I'll give you keywords team, player name, time after game strted, player's location and player's actions " +`
+                `"with these information you have to make a commentary with in 200 char " +`
+                `"and all the players in this game are men " +`
+                `"Take this information and make a commentary Like commentating a real basketball game and  Don't put quotation marks in your sentences "));
+```
 
 첫번째 메세지는 `ChatMessage` 객체의 Role 에 `ChatMessageRole.SYSTEM`을 입력하여 gpt에게 역할과 제약 조건을 부여한다.
 
-![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/e3231c0d-255a-448e-925c-972879da368c)
+```
+messages.add(new ChatMessage(USER.value(), jsonArray.get(j).getAsJsonObject().get("player").getAsString() + ", " +
+                        jsonArray.get(j).getAsJsonObject().get("team").getAsString() + ", " + jsonArray.get(j).getAsJsonObject().get("position").getAsString() + ", " +
+                        jsonArray.get(j).getAsJsonObject().get("action").getAsString()));
+```
 
 두번째 메세지에는 json 파일에서 읽어온 GPT가 해설을 생성하는데 필요한 각 객체의 정보들을 넣어 준다.
 
-![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/58650b1c-61d3-424d-b6c6-c3d6390a0d4f)
+```
+ChatCompletionRequest chatCompletionRequest = ChatCompletionRequest.builder()
+                        .messages(messages)
+                        .model("gpt-3.5-turbo-1106")
+                        .build();
+```
 
 GPT 모델은 `gpt-3.5-turbo-1106`로 지정한다.
 
-![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/1cee9826-4a89-4c9c-88f2-390f0c1a445d)
+```
+List<ChatCompletionChoice> chatCompletionChoices = openAiService.createChatCompletion(chatCompletionRequest).getChoices();
+                for (ChatCompletionChoice completionChoice : chatCompletionChoices) {
+                    commentaryRepository.save(Commentary.createCommentary(
+                            jsonArray.get(j).getAsJsonObject().get("time").getAsString(), completionChoice.getMessage().getContent()/*해설 내용*/));
+                }
+```
 
 ChatGPT에 API요청을 보내고 응답으로 온 해설을 객체 정보에 들어있던 time 정보와 함께 저장한다
 
@@ -31,10 +52,29 @@ ChatGPT에 API요청을 보내고 응답으로 온 해설을 객체 정보에 �
 ![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/2a3a1c37-fc6e-41c4-9f18-fdbb4fcb87bb)
 
 해설
-![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/0f459b17-a93d-43b1-95fd-908ee1becbe7)
+```json
+  {
+    "time": "00:00",
+    "content": "And the Nigerian team is off to a strong start with NGR in the corner, making a quick run towards the basket. What a display of speed and agility!"
+  },
+  {
+    "time": "00:00",
+    "content": "And here we have the USA and Nigeria facing off! It's the 3rd quarter and the USA player is making a run near the Nigerian corner. The Nigerian player swiftly intercepts and runs under the USA basketball goal! What a thrilling match!"
+  },
+  {
+    "time": "00:00",
+    "content": "Welcome back basketball fans! We're in the 3rd minute of the game with USA making a run under the Nigerian basketball goal. Oh! Look at that pass from the center of the court by the USA player. The energy on the court is electrifying!"
+  },
+  {
+    "time": "00:01",
+    "content": "And here we have the USA team's center making a quick pass to his teammate, setting up the play early in the game! The communication and teamwork are on display here."
+  },
+  {
+    "time": "00:01",
+    "content": "And the game is underway here in the center court! USA's player makes a quick pass to his teammate, showing some great teamwork early on. But wait, Nigeria intercepts with a pass from the corner! It's a fast-paced start to this match, folks!"
+  }
+```
 
 
 ## API 명세서
 ![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/2c103cb6-1ef3-4266-963c-c48d423a847b)
-
-
