@@ -78,3 +78,5 @@ ChatGPT에 API요청을 보내고 응답으로 온 해설을 객체 정보에 �
 
 ## API 명세서
 ![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/2c103cb6-1ef3-4266-963c-c48d423a847b)
+* 
+[api 명세서 bb6c4a8b105a4416b8915d6550a086de.csv](https://github.com/hyoseong-Choi/P-project-team3/files/13692731/api.bb6c4a8b105a4416b8915d6550a086de.csv)
