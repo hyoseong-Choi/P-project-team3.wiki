@@ -78,4 +78,11 @@ ChatGPT에 API요청을 보내고 응답으로 온 해설을 객체 정보에 �
 
 ## API 명세서
 ![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/2c103cb6-1ef3-4266-963c-c48d423a847b)
+| Name           | http method | API path                      | request                                                                                           | response |
+|----------------|-------------|-------------------------------|---------------------------------------------------------------------------------------------------|----------|
+| GPT로 해설 생성, 저장 | POST        | 52.79.167.196:8080/commentary | time:String(mm:ss), team: String, player: String, position:String, action: String, result: String |
+| 해설 제공          | GET         | 52.79.167.196:8080/commentary | List&lt;Commentary&gt;[ { time:Localtime, content: String } ]                                     |
+| 영상 송출          | GET         | 52.79.167.196:8080/video      | ResponseEntity&lt;ResourceRegion&gt;content-type = "video/mp4"                                    |
+| 2d 영상 송출       | GET         | 52.79.167.196:8080/2d-video   | ResponseEntity&lt;ResourceRegion&gt;content-type = "video/mp4"                                    |
+
 
