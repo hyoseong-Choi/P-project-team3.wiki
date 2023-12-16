@@ -23,7 +23,16 @@ GPT 모델은 `gpt-3.5-turbo-1106`로 지정한다.
 ChatGPT에 API요청을 보내고 응답으로 온 해설을 객체 정보에 들어있던 time 정보와 함께 저장한다
 
 ### 3. 클라이언트에서 영상과 해설 요청 시 평면화 되기 전 영상과 2D화 된 영상, 영상에 대한 해설을 제공한다.
-데모
+
+평면화 되기 전 영상
+![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/b8f4aef0-ed7d-4254-9de1-8b257ac7590f)
+
+2D화 된 영상
+![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/2a3a1c37-fc6e-41c4-9f18-fdbb4fcb87bb)
+
+해설
+![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/0f459b17-a93d-43b1-95fd-908ee1becbe7)
+
 
 ## API 명세서
 ![image](https://github.com/hyoseong-Choi/P-project-team3/assets/105284587/2c103cb6-1ef3-4266-963c-c48d423a847b)
