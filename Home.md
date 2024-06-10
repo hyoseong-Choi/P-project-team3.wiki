@@ -1,3 +1,8 @@
+## Demo
+
+
+https://github.com/RyuKwanKon/AI_comentary_front/assets/97783148/abe54835-68da-4f38-96bb-f900fd0ab01b
+
 # **Workflow**
 
 ### 1. 영상 분석 정보를 json 파일로 서버에 저장한다.
